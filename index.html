@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gyan Vardhan Public School - Education for Excellence</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #0c2340; /* Premium Deep Navy Blue */
+            --secondary-color: #d4af37; /* Rich Metallic Gold */
+            --accent-color: #e63946; /* Vibrant Red for Admissions */
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Top Notification Bar */
+        .top-banner {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            padding: 10px 5%;
+            font-size: 13px;
+            border-bottom: 3px solid var(--secondary-color);
+        }
+        .top-banner-table {
+            display: table;
+            width: 100%;
+        }
+        .top-left, .top-right {
+            display: table-cell;
+            vertical-align: middle;
+        }
+        .top-right {
+            text-align: right;
+        }
+        .top-right a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: bold;
+            margin-left: 15px;
+            animation: blink 1.5s infinite;
+        }
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        /* Navbar Styling */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            padding: 15px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .header-container {
+            display: table;
+            width: 100%;
+        }
+        .logo-area {
+            display: table-cell;
+            vertical-align: middle;
+            width: 45%;
+        }
+        .logo-title {
+            color: var(--primary-color);
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+        }
+        .logo-subtitle {
+            font-size: 12px;
+            color: var(--secondary-color);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+        }
+        .menu-area {
+            display: table-cell;
+            vertical-align: middle;
+            text-align: right;
+            width: 55%;
+        }
+        .nav-links {
+            list-style: none;
+            display: inline-block;
+        }
+        .nav-links li {
+            display: inline-block;
+            margin-left: 22px;
+        }
+        .nav-links li a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+        .nav-links li a:hover {
+            color: var(--primary-color);
+        }
+        .admission-btn {
+            background-color: var(--accent-color);
+            color: #ffffff !important;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(230, 57, 70, 0.3);
+            transition: transform 0.2s;
+        }
+        .admission-btn:hover {
+            transform: scale(1.05);
+            background-color: #c92a3a;
+        }
+
+        /* Modern Premium Hero Banner Section */
+        .hero-banner {
+            background: linear-gradient(rgba(12, 35, 64, 0.85), rgba(12, 35, 64, 0.75)), url('https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&q=80&w=1200') no-repeat center center/cover;
+            color: white;
+            padding: 100px 5%;
+            text-align: center;
+        }
+        .hero-banner h2 {
+            font-size: 46px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .hero-banner h2 span {
+            color: var(--secondary-color);
+        }
+        .hero-banner p {
+            font-size: 19px;
+            margin-bottom: 35px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            color: #f1f5f9;
+        }
+        .hero-buttons a {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        .btn-gold { background-color: var(--secondary-color); color: var(--primary-color); box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3); }
+        .btn-outline { border: 2px solid #ffffff; color: #ffffff; }
+        .btn-gold:hover { background-color: #e5c158; transform: translateY(-2px); }
+        .btn-outline:hover { background-color: #ffffff; color: var(--primary-color); transform: translateY(-2px); }
+
+        /* Split Section: About School + Enquiry Form */
+        .content-split {
+            padding: 70px 5%;
+            display: table;
+            width: 100%;
+        }
+        .about-column {
+            display: table-cell;
+            width: 55%;
+            padding-right: 50px;
+            vertical-align: top;
+        }
+        .form-column {
+            display: table-cell;
+            width: 45%;
+            vertical-align: top;
+        }
+
+        .heading-decorated {
+            color: var(--primary-color);
+            font-size: 32px;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+        .heading-line {
+            width: 70px;
+            height: 5px;
+            background-color: var(--secondary-color);
+            margin-bottom: 25px;
+            border-radius: 2px;
+        }
+        .about-column p {
+            margin-bottom: 18px;
+            color: #475569;
+            font-size: 16.5px;
+            text-align: justify;
+        }
+        .highlight-text {
+            border-left: 4px solid var(--primary-color);
+            padding-left: 15px;
+            font-style: italic;
+            color: #334155;
+            background-color: #f1f5f9;
+            padding-top: 10px;
+            padding-bottom: 10px;
+            margin: 20px 0;
+        }
+
+        /* Elegant Form Card */
+        .premium-form-card {
+            background-color: #ffffff;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.08);
+            border: 1px solid #e2e8f0;
+            border-top: 6px solid var(--secondary-color);
+        }
+        .premium-form-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            font-size: 22px;
+            font-weight: 700;
+        }
+        .premium-form-card p {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+        .input-group {
+            margin-bottom: 18px;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 13.5px;
+            color: #334155;
+        }
+        .input-field {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(12, 35, 64, 0.1);
+        }
+        .submit-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(12, 35, 64, 0.2);
+            transition: background-color 0.3s;
+        }
+        .submit-btn:hover {
+            background-color: #16365c;
+        }
+
+        /* Features Section */
+        .features-wrapper {
+            background-color: #f1f5f9;
+            padding: 70px 5%;
+            text-align: center;
+        }
+        .features-container {
+            margin-top: 40px;
+            display: block;
+        }
+        .feature-card {
+            display: inline-block;
+            width: 22%;
+            margin: 1%;
+            background: #ffffff;
+            padding: 30px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            vertical-align: top;
+            text-align: center;
+            border-top: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-top-color: var(--secondary-color);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+        .feature-badge {
+            font-size: 36px;
+            margin-bottom: 15px;
+            display: block;
+        }
+        .feature-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        .feature-card p {
+            font-size: 13.5px;
+            color: var(--text-light);
+        }
+
+        /* Facilities Section */
+        .facilities-wrapper {
+            padding: 70px 5%;
+            text-align: center;
+        }
+        .facilities-grid-row {
+            margin-top: 40px;
+            text-align: left;
+        }
+        .facility-item {
+            display: inline-block;
+            width: 31%;
+            margin: 1%;
+            background: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            vertical-align: top;
+            border: 1px solid #e2e8f0;
+        }
+        .facility-photo {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .facility-desc {
+            padding: 22px;
+        }
+        .facility-desc h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 19px;
+            font-weight: 700;
+        }
+        .facility-desc p {
+            font-size: 14px;
+            color: #475569;
+        }
+
+        /* Premium Modern Footer */
+        footer {
+            background-color: #0b1329;
+            color: #94a3b8;
+            padding: 60px 5% 30px 5%;
+            font-size: 14.5px;
+        }
+        .footer-columns-container {
+            display: table;
+            width: 100%;
+            border-bottom: 1px solid #1e293b;
+            padding-bottom: 40px;
+            margin-bottom: 30px;
+        }
+        .footer-column-item {
+            display: table-cell;
+            width: 33.33%;
+            vertical-align: top;
+            padding-right: 30px;
+        }
+        .footer-column-item h4 {
+            color: #ffffff;
+            margin-bottom: 20px;
+            font-size: 17px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+        .footer-column-item h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary-color);
+        }
+        .footer-column-item ul {
+            list-style: none;
+        }
+        .footer-column-item ul li {
+            margin-bottom: 10px;
+        }
+        .footer-column-item ul li a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-column-item ul li a:hover {
+            color: #ffffff;
+        }
+        .footer-contact-row {
+            margin-bottom: 12px;
+        }
+        .footer-bottom-bar {
+            text-align: center;
+            font-size: 13.5px;
+            color: #475569;
+        }
+
+        /* Mobile Responsive Configurations */
+        @media (max-width: 992px) {
+            .feature-card { width: 46%; margin: 2%; }
+            .facility-item { width: 46%; margin: 2%; }
+        }
+
+        @media (max-width: 768px) {
+            .top-left, .top-right { display: block; text-align: center; width: 100%; }
+            .top-right { margin-top: 6px; }
+            
+            .logo-area, .menu-area { display: block; width: 100%; text-align: center; }
+            .menu-area { margin-top: 20px; }
+            .nav-links li { margin: 0 10px; }
+            
+            .hero-banner h2 { font-size: 32px; }
+            .hero-banner p { font-size: 16px; }
+            
+            .content-split { display: block; }
+            .about-column, .form-column { display: block; width: 100%; padding-right: 0; }
+            .form-column { margin-top: 40px; }
+            
+            .facility-item { width: 100%; margin: 0 0 25px 0; }
+            
+            .footer-columns-container { display: block; }
+            .footer-column-item { display: block; width: 100%; margin-bottom: 35px; padding-right: 0; }
+        }
+
+        @media (max-width: 480px) {
+            .feature-card { width: 100%; margin: 15px 0; }
+            .nav-links li { display: block; margin: 12px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Info Strip -->
+    <div class="top-banner">
+        <div class="top-banner-table">
+            <div class="top-left">
+                📞 Helpdesk: +91 99887 66554, +91 99887 66555 | ✉️ admission@gyanvardhan.edu.in
+            </div>
+            <div class="top-right">
+                An ISO 9001:2015 Certified Institution <a href="#enquiry">Apply For Session 2026-27</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header & Brand Navigation -->
+    <header>
+        <div class="header-container">
+            <div class="logo-area">
+                <div class="logo-title">Gyan Vardhan</div>
+                <div class="logo-subtitle">Public School • ज्ञानवर्धन पब्लिक स्कूल</div>
+            </div>
+            <div class="menu-area">
+                <ul class="nav-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#about-us">About Us</a></li>
+                    <li><a href="#facilities-section">Facilities</a></li>
+                    <li><a href="#footer-contact">Contact</a></li>
+                    <li><a href="#enquiry" class="admission-btn">Admission Open</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Premium Hero Banner Section -->
+    <div class="hero-banner">
+        <h2>Education That <span>Empowers</span> & Transforms</h2>
+        <p>ज्ञानवर्धन पब्लिक स्कूल में हम केवल शिक्षा ही नहीं देते, बल्कि बच्चों में उच्च नैतिक मूल्य, अनुशासन और आत्मविश्वास का निर्माण करते हैं। Join our progressive community today.</p>
+        <div class="hero-buttons">
+            <a href="#enquiry" class="btn-gold">Enquire Now</a>
+            <a href="#about-us" class="btn-outline">Learn More</a>
+        </div>
+    </div>
+
+    <!-- Main Grid Content Area (About + Dynamic Enquiry Form) -->
+    <div class="content-split" id="about-us">
+        <div class="about-column">
+            <h2 class="heading-decorated">Welcome to Gyan Vardhan</h2>
+            <div class="heading-line"></div>
+            <p>Gyan Vardhan Public School stands as a beacon of academic brilliance, providing students with an environment where curiosity is nurtured and excellence is a habit. Our state-of-the-art campus ensures global standards of education right in your city.</p>
+            
+            <div class="highlight-text">
+                "विद्या ददाति विनयं - True learning brings humility, wisdom, and strength to lead the world."
+            </div>
+            
+            <p>हमारा उद्देश्य प्रत्येक छात्र को एक जिम्मेदार, संवेदनशील और आत्मनिर्भर नागरिक बनाना है। अनुभवी शिक्षकों के मार्गदर्शन में हमारे छात्र विज्ञान, कला, खेल और तकनीकी क्षेत्रों में निरंतर कीर्तिमान स्थापित कर रहे हैं।</p>
+            <p>With integrated futuristic digital solutions and premium extracurricular opportunities, we are redefining modern schooling parameters flawlessly.</p>
+        </div>
+        
+        <div class="form-column" id="enquiry">
+            <div class="premium-form-card">
+                <h3>Admission Enquiry 2026-27</h3>
+                <p>Please fill out the form below, and our admissions expert team will get in touch with you within 24 hours.</p>
+                
+                <form action="#" method="POST" onsubmit="alert('Dhanyawad! Gyan Vardhan Public School me aapki enquiry register ho gayi hai. Hamari team aapse jald sampark karegi.'); return false;">
+                    <div class="input-group">
+                        <label>Student's Full Name (छात्र का पूरा नाम) *</label>
+                        <input type="text" class="input-field" placeholder="e.g. Rahul Kumar" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Target Class (किस कक्षा में प्रवेश चाहिए) *</label>
+                        <select class="input-field" required>
+                            <option value="">-- Choose Class --</option>
+                            <option>Playgroup / Nursery</option>
+                            <option>Primary (Class 1 to 5)</option>
+                            <option>Middle (Class 6 to 8)</option>
+                            <option>Secondary (Class 9 & 10)</option>
+                            <option>Senior Secondary (Class 11 & 12)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Parent/Guardian Name (माता/पिता का नाम) *</label>
+                        <input type="text" class="input-field" placeholder="Father or Mother name" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Active Mobile Number (मोबाइल नंबर) *</label>
+                        <input type="tel" class="input-field" placeholder="10-digit phone number" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Submit Enquiry Form</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Outstanding Pillars / Features Section -->
+    <div class="features-wrapper">
+        <h2 class="heading-decorated">Our Core Strengths</h2>
+        <div class="heading-line" style="margin: 0 auto 30px auto;"></div>
+        <div class="features-container">
+            <div class="feature-card">
+                <span class="feature-badge">🏢</span>
+                <h4>Hi-Tech Campus</h4>
+                <p>Fully secure, CCTV-monitored smart infrastructure built for modern safe learning.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-badge">🧑‍🏫</span>
+                <h4>Certified Mentors</h4>
+                <p>Dedicated teachers focusing on individual attention and smart pedagogy upgrades.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-badge">🔬</span>
+                <h4>Advanced Labs</h4>
+                <p>Equipped Physics, Chemistry, Biology, and AI-Robotics setups for hands-on experience.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-badge">🏆</span>
+                <h4>Sports & Arts</h4>
+                <p>Excellent training programs for karate, cricket, classical dance, and fine arts.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Elite Facilities Section -->
+    <div class="facilities-wrapper" id="facilities-section">
+        <h2 class="heading-decorated">Explore Our World-Class Facilities</h2>
+        <div class="heading-line" style="margin: 0 auto 30px auto;"></div>
+        <div class="facilities-grid-row">
+            <div class="facility-item">
+                <img src="https://images.unsplash.com/photo-1562774053-401386df5f06?auto=format&fit=crop&q=80&w=400" alt="Smart Classroom" class="facility-photo">
+                <div class="facility-desc">
+                    <h4>Smart Digital Classrooms</h4>
+                    <p>Equipped with smart whiteboards and projection technologies to simplify concepts logically.</p>
+                </div>
+            </div>
+            <div class="facility-item">
+                <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&q=80&w=400" alt="Library Room" class="facility-photo">
+                <div class="facility-desc">
+                    <h4>Mega Resource Library</h4>
+                    <p>A vast repository of regular curriculum study textbooks, modern encyclopedias, and digital e-journals.</p>
+                </div>
+            </div>
+            <div class="facility-item">
+                <img src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6?auto=format&fit=crop&q=80&w=400" alt="School Bus" class="facility-photo">
+                <div class="facility-desc">
+                    <h4>Secured Transport Network</h4>
+                    <p>Speed-governed, GPS-tracked fleet managed by vetted drivers covering the entire region securely.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Premium Footer Section -->
+    <footer id="footer-contact">
+        <div class="footer-columns-container">
+            <div class="footer-column-item">
+                <h4>Gyan Vardhan Public School</h4>
+                <p style="margin-top: 15px; color: #64748b; line-height: 1.7;">Leading the generation with proper premium knowledge, modern technical tools, and unparalleled character building foundations safely.</p>
+            </div>
+            <div class="footer-column-item">
+                <h4>Important Portals</h4>
+                <ul style="margin-top: 15px;">
+                    <li><a href="#">Academic Calendar</a></li>
+                    <li><a href="#about-us">About Management</a></li>
+                    <li><a href="#facilities-section">Campus Tour</a></li>
+                    <li><a href="#enquiry">Online Fee Payment</a></li>
+                </ul>
+            </div>
+            <div class="footer-column-item">
+                <h4>Contact Info Desk</h4>
+                <div style="margin-top: 15px;">
+                    <div class="footer-contact-row">📍 Knowledge Square, Main Educational Zone, India</div>
+                    <div class="footer-contact-row">📞 Tel: +91 99887 66554</div>
+                    <div class="footer-contact-row">✉️ Official: info@gyanvardhan.edu.in</div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom-bar">
+            &copy; 2026 Gyan Vardhan Public School. All Rights Reserved. Crafted for Educational Brilliance.
+        </div>
+    </footer>
+
+</body>
+</html>
